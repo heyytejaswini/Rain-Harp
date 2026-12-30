@@ -1,18 +1,13 @@
 :root {
-  --paper: #f4f0df; /* the first u see before the canvas is ready */
-  --ink: #1b1a18; /* text color (the sky changes this later) */
+  --paper: #f4f0df;         /* the first colour you see, before the canvas is ready */
+  --ink: #1b1a18;           /* text colour (the sky changes this later) */
   --ink-soft: #66644f;
-  --glow: #f4f0df; /* a soft halo behind text so it stays readable */
+  --glow: #f4f0df;          /* a soft halo behind text so it stays readable */
   --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  /* uses system default font iOS, MacOS, Windows, Android, fallback */
 }
 
-/* height: 100%, margin: 0; and overflow: hidden; makes the page exactly as big as the window without any scrollbars/ borders */
-html,
-body {
-  height: 100%;
-}
+html, body { height: 100%; }
 
 body {
   margin: 0;
@@ -22,14 +17,15 @@ body {
   overflow: hidden;
 }
 
+/* The canvas fills the whole window, and everything else floats on top of it. */
 canvas {
   position: fixed;
-  inset: 0; /* shorthand for top, left, right and bottom */
+  inset: 0;
   width: 100%;
   height: 100%;
-  display: block; /* stacks data vertically */
+  display: block;
+  touch-action: none;       /* stop the page scrolling or zooming while you drag a finger */
   cursor: crosshair;
-  touch-action: none; /* disables touch actions in touchscreen devices */
 }
 
 .title {
@@ -37,33 +33,51 @@ canvas {
   top: 0;
   left: 0;
   right: 0;
-  padding: calc(env(safe-area-inset-top, 0px)+22px)
-    max(22px, env(safe-area-inset-right, 0px)) 0
-    max(22px, env(safe-area-inset-left, 0px));
-  pointer-events: none; /* the clicks pass through it and onto the canvas */
-  text-shadow:
-    0 0 10px var(--glow),
-    0 0 4px var(--glow),
-    0 0 2px var(--glow);
-  /* text-shadow: [Horizontal Offset] [Vertical Offset] [Blur Radius] [Color] of 3 layers*/
+  padding: calc(env(safe-area-inset-top, 0px) + 22px) max(22px, env(safe-area-inset-right, 0px)) 0 max(22px, env(safe-area-inset-left, 0px));
+  pointer-events: none;     /* clicks pass through to the canvas */
+  text-shadow: 0 0 10px var(--glow), 0 0 4px var(--glow), 0 0 2px var(--glow);
 }
 
 .title h1 {
   margin: 0;
-  font: italic 500 38px/1 var(--display); /* style, weight/thickness, size, lineheight with respect to its size, fontfamily */
+  font: italic 500 38px/1 var(--display);
   letter-spacing: 0.01em;
 }
 
 .title p {
   margin: 8px 0 0;
   font-size: 13px;
-  letter-spacing: 0.06em; /* 6% of font size */
+  letter-spacing: 0.06em;
   color: var(--ink-soft);
 }
 
+.controls {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  padding: 0 max(22px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 20px) 22px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn {
+  font: 13px var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 9px 18px;
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--glow); }
+
+.btn:focus-visible { outline: 2px solid #c9553f; outline-offset: 3px; }
+
 @media (max-width: 520px) {
-  /* if the screen width shrinks to 520px or less change the font-size */
-  .title h1 {
-    font-size: 30px;
-  }
+  .title h1 { font-size: 30px; }
 }
